@@ -1,5 +1,7 @@
 # 🌸 VN-Heroine-AI-Agent (Galgame 沉浸式動態角色互動與情感狀態 Agent)
 
+> 📌 **期末報告：[FINAL.md](FINAL.md)**（冰之女僕・冬野澪 情商 Boss 戰）
+
 ## 1. 應用場景 (Use Case)
 * **目標產品**：Galgame（視覺小說）動態 NPC 陪伴、隱藏聊天分支或同人劇本輔助生成工具。
 * **使用對象**：Galgame 沉浸式玩家、視覺小說（VN）同人創作者。
