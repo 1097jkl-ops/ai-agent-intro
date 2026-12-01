@@ -1517,9 +1517,9 @@ const REPLY = {
   miss: [['哈？你在說什麼啊。','嫌棄'],['……無言。','無言'],['這種回答，零分。','不悅'],['你是不是把我當笨蛋？','生氣'],['……你是認真的？我替你感到丟臉。','嫌棄'],['原來你的極限只有這樣啊。','鄙視'],['聽你講話，我的智商都要被拉低了。','嫌棄'],['好啦好啦，你說得都對——才怪。','不悅']],
   rude: [['你給我再說一次看看？','生氣'],['……最差勁了。','嫌棄'],['人渣。不要用那種眼神看我。','嫌棄'],['……你剛剛那句話，我會記一輩子的。','生氣'],['連垃圾都比你懂得分類。','嫌棄']],
 };
-const OPT = {tele:true, timer:true};
-try { Object.assign(OPT, JSON.parse(localStorage.getItem('mio-bt-opt') || '{}')); } catch {}
-const saveOpt = () => { try { localStorage.setItem('mio-bt-opt', JSON.stringify(OPT)); } catch {} };
+const OPT = {diff:'easy', tele:true, timer:false};
+try { Object.assign(OPT, JSON.parse(localStorage.getItem('mio-bt-opt2') || '{}')); } catch {}
+const saveOpt = () => { try { localStorage.setItem('mio-bt-opt2', JSON.stringify(OPT)); } catch {} };
 const LIMIT = 10000;
 const B = window.__mioB = {on:false, hp:100, stg:100, atk:null, line:'', hist:[], busy:false, ai:null, turn:0};
 const pick = a => a[Math.floor(Math.random()*a.length)];
@@ -1818,7 +1818,7 @@ function quit(){
 }
 
 // 難度：簡單＝顯示招式預兆、不限時；困難＝不顯示、限時 10 秒
-OPT.diff = OPT.diff || (OPT.tele === false || OPT.timer ? 'hard' : 'easy');
+OPT.diff = OPT.diff === 'hard' ? 'hard' : 'easy';
 function applyDiff(d){
   OPT.diff = d; OPT.tele = d === 'easy'; OPT.timer = d === 'hard'; saveOpt();
   document.querySelectorAll('.bt-diff').forEach(x => x.value = d);
@@ -1841,7 +1841,13 @@ btn.onclick = start;
 (function(){
   const tc = el('ov-title').querySelector('.card');
   tc.querySelector('h2').textContent = '冰之女僕・冬野澪';
-  tc.querySelector('p').innerHTML = '用對話打倒她的心防。<br>看穿她的招式，用對的話回應——講錯一句就結束。<br><span style="opacity:.75">讀招提示：看她的表情——冷眼盯人、抱胸冷笑、手指抵唇、回頭臉紅，各代表一種招式。</span>';
+  tc.querySelector('p').innerHTML = '<b style="font-size:1.08em">🎯 目標：只用聊天，把她的「心防」打到 0 就贏了。</b>'
+    + '<ol style="margin:.5em 0 .3em 1.3em;padding:0;line-height:1.65">'
+    + '<li>每回合她會擺一個<b>姿勢</b>出招：正面瞪你＝質問、鄙視臉＝嘲諷、害羞＝陷阱、背身回頭＝破綻</li>'
+    + '<li>你在下方打一句話回她。回對方式（老實回答／頂回去／轉移話題／直球稱讚）就會扣她的心防</li>'
+    + '<li>回錯會扣你的<b>「情商」</b>，情商歸零就輸。講色情或罵人會被直接判死</li></ol>'
+    + '<span style="opacity:.8">第一次玩請用<b>簡單模式</b>：畫面會直接告訴你這一招該怎麼回。</span>';
+  tc.querySelector('p').style.cssText += ';font-size:15.5px;color:#3a2f2f';
   ['in-name','in-mode'].forEach(id => { const x = el(id); x.style.display = 'none'; if (x.previousElementSibling && x.previousElementSibling.tagName === 'LABEL') x.previousElementSibling.style.display = 'none'; });
   ['api-fields','btn-start','btn-title-load'].forEach(id => el(id).style.display = 'none');
   btn.textContent = '⚔ 開始挑戰'; btn.style.background = '#7a2e2e';
@@ -1860,6 +1866,5 @@ applyDiff(OPT.diff);
 el('bt-quit').onclick = quit; el('bt-back').onclick = quit; el('bt-retry').onclick = start;
 })();
 </script>
-
 </body>
 </html>
