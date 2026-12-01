@@ -1841,12 +1841,12 @@ btn.onclick = start;
 (function(){
   const tc = el('ov-title').querySelector('.card');
   tc.querySelector('h2').textContent = '冰之女僕・冬野澪';
-  tc.querySelector('p').innerHTML = '<b style="font-size:1.08em">🎯 目標：只用聊天，把她的「心防」打到 0 就贏了。</b>'
-    + '<ol style="margin:.5em 0 .3em 1.3em;padding:0;line-height:1.65">'
-    + '<li>每回合她會擺一個<b>姿勢</b>出招：正面瞪你＝質問、鄙視臉＝嘲諷、害羞＝陷阱、背身回頭＝破綻</li>'
-    + '<li>你在下方打一句話回她。回對方式（老實回答／頂回去／轉移話題／直球稱讚）就會扣她的心防</li>'
-    + '<li>回錯會扣你的<b>「情商」</b>，情商歸零就輸。講色情或罵人會被直接判死</li></ol>'
-    + '<span style="opacity:.8">第一次玩請用<b>簡單模式</b>：畫面會直接告訴你這一招該怎麼回。</span>';
+  tc.querySelector('p').innerHTML = '<span style="display:block;margin-bottom:.55em;line-height:1.7">📖 你和白髮女僕<b>冬野澪</b>都在喫茶 Lumière 打工，一起排班也有一段時間了。店裡的人都叫她「冰之女僕」——工作完美無缺，卻從來沒笑過，對你也總是一張冷臉。今天打烊後只剩你們兩個，她突然主動找你說話……只是一開口，就句句帶刺。</span>'
+    + '<b style="font-size:1.08em">🎯 目標：只用聊天，把她的「心防」打到 0，讓她卸下冰冷的面具。</b>'
+    + '<ul style="margin:.5em 0 .3em 1.2em;padding:0;line-height:1.65">'
+    + '<li>她每回合會擺出一個姿勢出招，每種姿勢背後都藏著不同的意圖。仔細觀察，找出最有效的回法</li>'
+    + '<li>回錯會扣你的<b>「情商」</b>，情商歸零就輸；講色情或罵人會被直接判死</li></ul>'
+    + '<span style="opacity:.8">第一次玩建議選<b>簡單模式</b>：可以失誤 2 次、不限時。</span>';
   tc.querySelector('p').style.cssText += ';font-size:15.5px;color:#3a2f2f';
   ['in-name','in-mode'].forEach(id => { const x = el(id); x.style.display = 'none'; if (x.previousElementSibling && x.previousElementSibling.tagName === 'LABEL') x.previousElementSibling.style.display = 'none'; });
   ['api-fields','btn-start','btn-title-load'].forEach(id => el(id).style.display = 'none');
