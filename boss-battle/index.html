@@ -1801,6 +1801,9 @@ function endCard(h, color, p){
 async function start(){
   Object.assign(B, {on:true, hp:100, stg:100, hist:[], busy:false, turn:0, cause:null, phase:1, moves:{}, miss:0, qsum:0, lastLine:''});
   el('bt-result').style.display = 'none'; el('bt-judge').classList.remove('on');
+  // 清掉上一局殘留的動畫（隱藏後再顯示會重播，例如「護欄攔截」字樣）
+  ['bt-pop','bt-emo'].forEach(id => { const x = el(id); if (x){ x.classList.remove('go'); x.textContent = ''; } });
+  el('app').classList.remove('hit');
   if (!S.started){ S = freshState(); S.name = '你'; }
   el('ov-title').style.display = 'none'; el('bt-end').style.display = 'none';
   el('app').classList.add('battle'); el('bt').classList.add('on');
